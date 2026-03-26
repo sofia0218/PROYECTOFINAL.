@@ -1,0 +1,161 @@
+//use (antiguamente import)
+@use "./variables" as *;
+
+// reset 
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+// nesting
+// body
+body {
+  background-color: $bg-color;
+  color: $text-color;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+// navbar
+.main-nav {
+  background-color: $surface-color;
+  padding: 1rem 0;
+  box-shadow: $shadow;
+}
+
+// lista
+.nav-list {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+}
+
+// links
+.main-nav .nav-link {
+  text-decoration: none;
+  color: $text-color;
+  opacity: 0.85;
+  font-weight: 500;
+  font-size: 1.1rem;
+  position: relative;
+  transition: $transition;
+
+  // línea animada
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 0;
+    height: 2px;
+    background-color: $accent-color;
+    transition: $transition;
+  }
+
+  &:hover {
+    color: white;
+    opacity: 1;
+  }
+
+  &:hover::after {
+    width: 100%;
+  }
+}
+
+// activo
+.main-nav .nav-link.active {
+  color: white;
+  font-weight: 600;
+
+  &::after {
+    width: 100%;
+  }
+}
+
+// carousel
+
+.carousel {
+  max-width: 900px;
+  margin: 2rem auto;
+  border-radius: $border-radius;
+  overflow: hidden;
+  box-shadow: $shadow;
+
+  img {
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+  }
+}
+
+// Flechas visibles
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+  filter: invert(1);
+}
+
+// accordion en discografía
+.accordion {
+  max-width: 800px;
+  margin: 2rem auto;
+
+  .accordion-item {
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 0.5rem;
+  }
+
+  .accordion-button {
+    background-color: #1e293b;
+    color: #e2e8f0;
+    font-weight: 500;
+
+    &:not(.collapsed) {
+      background-color: #22c55e;
+      color: #0f172a;
+    }
+  }
+
+  .accordion-body {
+    background-color: #0f172a;
+    color: #cbd5f5;
+  }
+}
+
+// cards en giras
+.card {
+  background-color: #1e293b;
+  border: none;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+
+  img {
+    height: 220px;
+    object-fit: cover;
+  }
+
+
+  .card-title {
+    font-weight: 600;
+  }
+
+  &:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+  }
+}
+
+// responsive
+
+@media (max-width: $mobile) {
+  .nav-list {
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .carousel img {
+    height: 250px;
+  }
+}
